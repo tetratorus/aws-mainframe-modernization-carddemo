@@ -1,0 +1,197 @@
+.cd-auth-card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cd-auth-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #1e40af;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.cd-auth-titles {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.cd-auth-titles h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+.cd-auth-titles p {
+  margin: 0.25rem 0 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.cd-auth-ascii {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  background: #0f172a;
+  color: #93c5fd;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  text-align: center;
+  margin: 0.75rem auto 1.25rem;
+  max-width: 440px;
+}
+
+.cd-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cd-auth-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cd-auth-field label {
+  width: 110px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+.cd-auth-field input {
+  flex: 1;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.cd-auth-hint {
+  font-size: 0.78rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.cd-auth-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cd-btn-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1e40af;
+  border-radius: 5px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cd-btn-primary:hover {
+  background: #1e40af;
+}
+
+.cd-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cd-auth-msg {
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cd-auth-msg-red {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.cd-auth-msg-green {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.cd-auth-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #e5e7eb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.cd-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cd-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-size: 0.92rem;
+  color: #1f2937;
+}
+
+.cd-menu-item:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.cd-menu-item-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-right: 0.6rem;
+}
+
+.cd-menu-item-pgm {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.cd-menu-select-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cd-menu-option-input {
+  width: 4rem;
+  text-align: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1rem;
+}
