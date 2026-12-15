@@ -49,6 +49,13 @@ export const routes: RouteDescriptor[] = [
     order: 31,
   },
   {
+    path: '/cards/view',
+    label: 'Credit Card View',
+    element: <CardDetailPage />,
+    navGroup: 'hidden',
+    order: 31,
+  },
+  {
     path: '/cards/:cardNum',
     label: 'Credit Card Detail',
     element: <CardDetailPage />,

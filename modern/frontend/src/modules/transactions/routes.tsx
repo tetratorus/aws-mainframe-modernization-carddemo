@@ -41,6 +41,13 @@ export const routes: RouteDescriptor[] = [
     order: 50,
   },
   {
+    path: '/bill-payment',
+    label: 'Bill Payment',
+    element: <BillPaymentPage />,
+    navGroup: 'hidden',
+    order: 51,
+  },
+  {
     path: '/reports',
     label: 'Transaction Reports',
     element: <TransactionReportPage />,

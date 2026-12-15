@@ -156,7 +156,8 @@ public final class TransactionDtos {
             int transactionCount,
             BigDecimal totalAmount,
             String errorMessage,
-            List<TransactionListItemDto> transactions
+            List<TransactionListItemDto> transactions,
+            List<String> reportLines
     ) {
     }
 

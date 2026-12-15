@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { apiGet } from './shared/api';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { apiGet, getStoredUser } from './shared/api';
 import { Layout } from './shared/Layout';
 import type { RouteDescriptor } from './shared/types';
 
@@ -26,6 +26,8 @@ function DashboardHome({ routes }: { routes: RouteDescriptor[] }) {
       .catch(() => setHealth('Unavailable'));
   }, []);
 
+  const user = getStoredUser();
+
   return (
     <section className="cd-card">
       <h1>CardDemo Application</h1>
@@ -33,6 +35,24 @@ function DashboardHome({ routes }: { routes: RouteDescriptor[] }) {
         Backend API status: <strong>{health}</strong>
       </p>
       <p>Registered feature routes: {routes.length}</p>
+      <p style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
+        {!user ? (
+          <Link to="/login" className="cd-btn-primary">
+            Sign On (CC00)
+          </Link>
+        ) : (
+          <>
+            <Link to="/menu" className="cd-btn-primary">
+              Main Menu (CM00)
+            </Link>
+            {user.userType === 'A' && (
+              <Link to="/admin-menu" className="cd-btn-secondary">
+                Admin Menu (CA00)
+              </Link>
+            )}
+          </>
+        )}
+      </p>
     </section>
   );
 }

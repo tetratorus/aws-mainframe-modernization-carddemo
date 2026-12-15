@@ -133,6 +133,7 @@ export interface ReportJobSummary {
   totalAmount: number;
   errorMessage: string | null;
   transactions: TransactionListItem[];
+  reportLines?: string[];
 }
 
 export function fetchTransactions(params: {

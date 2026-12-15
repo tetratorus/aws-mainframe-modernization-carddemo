@@ -31,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
  * {@code TRANTYPE}, and {@code TRANCATG} descriptions, and produces the 133-column
  * {@code TRANREPT} detail and summary report.
  */
-@Service
+@Service("batchTransactionReportService")
 public class TransactionReportService {
 
     private static final Logger log = LoggerFactory.getLogger(TransactionReportService.class);
@@ -108,6 +108,16 @@ public class TransactionReportService {
         // Matches TRANREPT.jcl STEP05R: filter by TRAN-PROC-DT in [startDate, endDate] and SORT by TRAN-CARD-NUM ASC
         List<Transaction> matched = transactionRepository.findAll().stream()
                 .filter(t -> isWithinDateRange(t.getProcTs(), startDate, endDate))
+                .sorted(Comparator.comparing(Transaction::getCardNum).thenComparing(Transaction::getTranId))
+                .toList();
+
+        return generateReportForTransactions(startDate, endDate, matched, reportOutputFile);
+    }
+
+    @Transactional(readOnly = true)
+    public TransactionReportResult generateReportForTransactions(
+            String startDate, String endDate, List<Transaction> transactions, Path reportOutputFile) {
+        List<Transaction> matched = transactions.stream()
                 .sorted(Comparator.comparing(Transaction::getCardNum).thenComparing(Transaction::getTranId))
                 .toList();
 

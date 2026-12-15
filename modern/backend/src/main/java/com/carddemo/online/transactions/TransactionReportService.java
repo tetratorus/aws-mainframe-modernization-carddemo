@@ -19,25 +19,32 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 /**
  * Port of COBOL CICS program {@code CORPT00C} (CR00): Transaction Reports.
  * Replaces CICS Extra Partition TDQ ({@code JOBS} / {@code INTRDR}) JCL submission
- * with an asynchronous report job trigger and job status/result inspection service.
+ * with an asynchronous report job trigger backed by the migrated {@code CBTRN03C}
+ * batch report service ({@link com.carddemo.batch.posting.TransactionReportService}).
  */
-@Service
+@Service("onlineTransactionReportService")
 public class TransactionReportService {
 
     private static final Pattern DIGITS_ONLY = Pattern.compile("^\\d+$");
 
     private final OnlineTransactionRepository transactionRepository;
+    private final com.carddemo.batch.posting.TransactionReportService batchTransactionReportService;
     private final ConcurrentHashMap<String, ReportJobRecord> jobs = new ConcurrentHashMap<>();
     private final ExecutorService executor = Executors.newFixedThreadPool(2);
 
-    public TransactionReportService(OnlineTransactionRepository transactionRepository) {
+    public TransactionReportService(
+            OnlineTransactionRepository transactionRepository,
+            @Qualifier("batchTransactionReportService")
+            com.carddemo.batch.posting.TransactionReportService batchTransactionReportService) {
         this.transactionRepository = transactionRepository;
+        this.batchTransactionReportService = batchTransactionReportService;
     }
 
     @PreDestroy
@@ -170,16 +177,17 @@ public class TransactionReportService {
         job.status = "RUNNING";
         try {
             List<Transaction> matching = transactionRepository.findByProcDateRange(job.startDate, job.endDate);
+            com.carddemo.batch.posting.TransactionReportService.TransactionReportResult batchResult =
+                    batchTransactionReportService.generateReportForTransactions(
+                            job.startDate, job.endDate, matching, null);
             List<TransactionListItemDto> items = matching.stream()
                     .map(TransactionOnlineService::toListItemDto)
                     .toList();
-            BigDecimal total = matching.stream()
-                    .map(Transaction::getTranAmt)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
 
             job.transactions = items;
-            job.transactionCount = items.size();
-            job.totalAmount = total;
+            job.reportLines = batchResult.lines();
+            job.transactionCount = batchResult.transactionsReported();
+            job.totalAmount = batchResult.grandTotal();
             job.status = "COMPLETED";
             job.completedAt = Instant.now().toString();
         } catch (Exception ex) {
@@ -281,6 +289,7 @@ public class TransactionReportService {
         volatile BigDecimal totalAmount = BigDecimal.ZERO;
         volatile String errorMessage;
         volatile List<TransactionListItemDto> transactions = List.of();
+        volatile List<String> reportLines = List.of();
 
         ReportJobRecord(
                 String jobId,
@@ -311,7 +320,8 @@ public class TransactionReportService {
                     transactionCount,
                     totalAmount,
                     errorMessage,
-                    transactions
+                    transactions,
+                    reportLines
             );
         }
     }

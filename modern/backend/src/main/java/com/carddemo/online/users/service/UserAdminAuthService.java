@@ -1,5 +1,7 @@
 package com.carddemo.online.users.service;
 
+import com.carddemo.online.auth.AuthSession;
+import com.carddemo.online.auth.AuthSessionStore;
 import com.carddemo.online.users.exception.UserAdminException;
 import com.carddemo.shared.entity.User;
 import com.carddemo.shared.repository.UserRepository;
@@ -20,9 +22,11 @@ public class UserAdminAuthService {
     public static final String MSG_ADMIN_REQUIRED = "Access denied. Admin privileges required...";
 
     private final UserRepository userRepository;
+    private final AuthSessionStore authSessionStore;
 
-    public UserAdminAuthService(UserRepository userRepository) {
+    public UserAdminAuthService(UserRepository userRepository, AuthSessionStore authSessionStore) {
         this.userRepository = userRepository;
+        this.authSessionStore = authSessionStore;
     }
 
     public void requireAdmin(String userIdHeader, String userTypeHeader, String authorizationHeader) {
@@ -66,6 +70,12 @@ public class UserAdminAuthService {
     }
 
     private boolean isAdminToken(String token) {
+        // 0. Active bearer session issued by /api/auth/login (COSGN00C)
+        Optional<AuthSession> session = authSessionStore.findSession(token);
+        if (session.isPresent()) {
+            return "A".equalsIgnoreCase(session.get().user().userType());
+        }
+
         // 1. Direct userId lookup (e.g. simple session token = userId)
         Optional<User> directUser = userRepository.findByUserIdIgnoreCase(token);
         if (directUser.isPresent()) {

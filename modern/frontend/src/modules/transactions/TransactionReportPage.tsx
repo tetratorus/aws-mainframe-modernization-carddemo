@@ -313,6 +313,14 @@ export function TransactionReportPage() {
               </tbody>
             </table>
           )}
+          {selectedJob.reportLines && selectedJob.reportLines.length > 0 && (
+            <details style={{ marginTop: '1rem' }}>
+              <summary>CBTRN03C 133-column TRANREPT output ({selectedJob.reportLines.length} lines)</summary>
+              <pre className="tx-mono" style={{ overflowX: 'auto', fontSize: '0.75rem', padding: '0.75rem', background: '#0f172a', color: '#e2e8f0', borderRadius: '4px' }}>
+                {selectedJob.reportLines.join('\n')}
+              </pre>
+            </details>
+          )}
         </div>
       )}
     </section>
