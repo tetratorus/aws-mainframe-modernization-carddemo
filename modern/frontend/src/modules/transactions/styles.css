@@ -1,0 +1,256 @@
+.tx-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+}
+
+.tx-header-row h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.tx-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tx-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tx-field input,
+.tx-field select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: #111827;
+}
+
+.tx-field input:focus,
+.tx-field select:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.tx-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.tx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.tx-grid-wide {
+  grid-column: 1 / -1;
+}
+
+.tx-detail-value {
+  padding: 0.45rem 0.6rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  min-height: 2.1rem;
+}
+
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.tx-table th,
+.tx-table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tx-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tx-table td.tx-num,
+.tx-table th.tx-num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tx-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tx-sel-input {
+  width: 2.4rem;
+  text-align: center;
+  padding: 0.25rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.tx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.tx-btn-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  border-radius: 6px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tx-btn-primary:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.tx-btn-outline {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.tx-btn-outline:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.tx-btn-primary:disabled,
+.tx-btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tx-banner {
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tx-banner-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.tx-banner-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.tx-banner-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.tx-confirm-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tx-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.tx-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tx-date-parts {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tx-date-parts input {
+  width: 3.5rem;
+  text-align: center;
+}
+
+.tx-date-parts input.tx-year {
+  width: 5rem;
+}
+
+.tx-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.tx-badge-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.tx-badge-running {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tx-badge-failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
