@@ -1,0 +1,3705 @@
+{
+  "repository": "tetratorus/aws-mainframe-modernization-carddemo",
+  "counts": {
+    "cobol_programs": 31,
+    "copybooks": 30,
+    "bms_maps": 17,
+    "jcl_jobs": 38,
+    "asm_routines": 2,
+    "data_ascii_files": 9,
+    "data_ebcdic_files": 13
+  },
+  "cobol_programs": [
+    {
+      "name": "CBACT01C.cbl",
+      "path": "app/cbl/CBACT01C.cbl",
+      "program_id": "CBACT01C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "READ THE ACCOUNT FILE AND WRITE INTO FILES.",
+      "lines": 430,
+      "copybooks": [
+        "CODATECN",
+        "CVACT01Y"
+      ],
+      "calls": [
+        "CEE3ABD",
+        "COBDATFT"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "ARRYFILE",
+        "OUTFILE",
+        "VBRCFILE"
+      ]
+    },
+    {
+      "name": "CBACT02C.cbl",
+      "path": "app/cbl/CBACT02C.cbl",
+      "program_id": "CBACT02C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Read and print card data file.",
+      "lines": 178,
+      "copybooks": [
+        "CVACT02Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "CARDFILE"
+      ]
+    },
+    {
+      "name": "CBACT03C.cbl",
+      "path": "app/cbl/CBACT03C.cbl",
+      "program_id": "CBACT03C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Read and print account cross reference data file.",
+      "lines": 178,
+      "copybooks": [
+        "CVACT03Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBACT04C.cbl",
+      "path": "app/cbl/CBACT04C.cbl",
+      "program_id": "CBACT04C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "This is a interest calculator program.",
+      "lines": 652,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA01Y",
+        "CVTRA02Y",
+        "CVTRA05Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "DISCGRP",
+        "TCATBALF",
+        "TRANSACT",
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBCUS01C.cbl",
+      "path": "app/cbl/CBCUS01C.cbl",
+      "program_id": "CBCUS01C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Read and print customer data file.",
+      "lines": 178,
+      "copybooks": [
+        "CVCUS01Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "CUSTFILE"
+      ]
+    },
+    {
+      "name": "CBEXPORT.cbl",
+      "path": "app/cbl/CBEXPORT.cbl",
+      "program_id": "CBEXPORT",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Export Customer Data for Branch Migration",
+      "lines": 582,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVEXPORT",
+        "CVTRA05Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "CARDFILE",
+        "CUSTFILE",
+        "EXPFILE",
+        "TRANSACT",
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBIMPORT.cbl",
+      "path": "app/cbl/CBIMPORT.cbl",
+      "program_id": "CBIMPORT",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Import Customer Data from Branch Migration Export",
+      "lines": 487,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVEXPORT",
+        "CVTRA05Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTOUT",
+        "CARDOUT",
+        "CUSTOUT",
+        "ERROUT",
+        "EXPFILE",
+        "TRNXOUT",
+        "XREFOUT"
+      ]
+    },
+    {
+      "name": "CBSTM03A.CBL",
+      "path": "app/cbl/CBSTM03A.CBL",
+      "program_id": "CBSTM03A",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Print Account Statements from Transaction data",
+      "lines": 924,
+      "copybooks": [
+        "COSTM01",
+        "CUSTREC",
+        "CVACT01Y",
+        "CVACT03Y"
+      ],
+      "calls": [
+        "CBSTM03B",
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "HTMLFILE",
+        "STMTFILE"
+      ]
+    },
+    {
+      "name": "CBSTM03B.CBL",
+      "path": "app/cbl/CBSTM03B.CBL",
+      "program_id": "CBSTM03B",
+      "category": "batch",
+      "header_type": "BATCH COBOL Subroutine",
+      "function": "Does file processing related to Transact Report",
+      "lines": 230,
+      "copybooks": [],
+      "calls": [],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "CUSTFILE",
+        "TRNXFILE",
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBTRN01C.cbl",
+      "path": "app/cbl/CBTRN01C.cbl",
+      "program_id": "CBTRN01C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Post the records from daily transaction file.",
+      "lines": 494,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVTRA05Y",
+        "CVTRA06Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "CARDFILE",
+        "CUSTFILE",
+        "DALYTRAN",
+        "TRANFILE",
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBTRN02C.cbl",
+      "path": "app/cbl/CBTRN02C.cbl",
+      "program_id": "CBTRN02C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Post the records from daily transaction file.",
+      "lines": 731,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA01Y",
+        "CVTRA05Y",
+        "CVTRA06Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "ACCTFILE",
+        "DALYREJS",
+        "DALYTRAN",
+        "TCATBALF",
+        "TRANFILE",
+        "XREFFILE"
+      ]
+    },
+    {
+      "name": "CBTRN03C.cbl",
+      "path": "app/cbl/CBTRN03C.cbl",
+      "program_id": "CBTRN03C",
+      "category": "batch",
+      "header_type": "BATCH COBOL Program",
+      "function": "Print the transaction detail report.",
+      "lines": 649,
+      "copybooks": [
+        "CVACT03Y",
+        "CVTRA03Y",
+        "CVTRA04Y",
+        "CVTRA05Y",
+        "CVTRA07Y"
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": [
+        "CARDXREF",
+        "DATEPARM",
+        "TRANCATG",
+        "TRANFILE",
+        "TRANREPT",
+        "TRANTYPE"
+      ]
+    },
+    {
+      "name": "COACTUPC.cbl",
+      "path": "app/cbl/COACTUPC.cbl",
+      "program_id": "COACTUPC",
+      "category": "online_cics",
+      "header_type": null,
+      "function": "Accept and process ACCOUNT UPDATE                *",
+      "lines": 4236,
+      "copybooks": [
+        "COACTUP",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSLKPCDY",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSETATY",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CSUTLDPY",
+        "CSUTLDWY",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "datasets": [
+        "LIT-ACCTFILENAME",
+        "LIT-CARDXREFNAME-ACCT-PATH",
+        "LIT-CUSTFILENAME"
+      ]
+    },
+    {
+      "name": "COACTVWC.cbl",
+      "path": "app/cbl/COACTVWC.cbl",
+      "program_id": "COACTVWC",
+      "category": "online_cics",
+      "header_type": null,
+      "function": "Accept and process Account View request          *",
+      "lines": 941,
+      "copybooks": [
+        "COACTVW",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "datasets": [
+        "LIT-ACCTFILENAME",
+        "LIT-CARDXREFNAME-ACCT-PATH",
+        "LIT-CUSTFILENAME"
+      ]
+    },
+    {
+      "name": "COADM01C.cbl",
+      "path": "app/cbl/COADM01C.cbl",
+      "program_id": "COADM01C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Admin Menu for Admin users",
+      "lines": 288,
+      "copybooks": [
+        "COADM01",
+        "COADM02Y",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COADM1A"
+      ],
+      "datasets": []
+    },
+    {
+      "name": "COBIL00C.cbl",
+      "path": "app/cbl/COBIL00C.cbl",
+      "program_id": "COBIL00C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Bill Payment - Pay account balance in full and a",
+      "lines": 572,
+      "copybooks": [
+        "COBIL00",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COBIL0A"
+      ],
+      "datasets": [
+        "WS-ACCTDAT-FILE",
+        "WS-CXACAIX-FILE",
+        "WS-TRANSACT-FILE"
+      ]
+    },
+    {
+      "name": "COBSWAIT.cbl",
+      "path": "app/cbl/COBSWAIT.cbl",
+      "program_id": "COBSWAIT",
+      "category": "utility",
+      "header_type": "BATCH COBOL Program",
+      "function": "UTILITY PROGRAM TO WAIT (PARM IN CENTISECONDS)",
+      "lines": 41,
+      "copybooks": [],
+      "calls": [
+        "MVSWAIT"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": []
+    },
+    {
+      "name": "COCRDLIC.cbl",
+      "path": "app/cbl/COCRDLIC.cbl",
+      "program_id": "COCRDLIC",
+      "category": "online_cics",
+      "header_type": null,
+      "function": "List Credit Cards",
+      "lines": 1459,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDLI",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CCARD-NEXT-PROG",
+        "LIT-MENUPGM"
+      ],
+      "bms_maps": [
+        "LIT-THISMAP"
+      ],
+      "datasets": [
+        "LIT-CARD-FILE"
+      ]
+    },
+    {
+      "name": "COCRDSLC.cbl",
+      "path": "app/cbl/COCRDSLC.cbl",
+      "program_id": "COCRDSLC",
+      "category": "online_cics",
+      "header_type": null,
+      "function": "Accept and process credit card detail request    *",
+      "lines": 887,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDSL",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "datasets": [
+        "LIT-CARDFILENAME",
+        "LIT-CARDFILENAME-ACCT-PATH"
+      ]
+    },
+    {
+      "name": "COCRDUPC.cbl",
+      "path": "app/cbl/COCRDUPC.cbl",
+      "program_id": "COCRDUPC",
+      "category": "online_cics",
+      "header_type": null,
+      "function": "Accept and process credit card detail request    *",
+      "lines": 1560,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDUP",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "CCARD-NEXT-MAP",
+        "LIT-THISMAP"
+      ],
+      "datasets": [
+        "LIT-CARDFILENAME"
+      ]
+    },
+    {
+      "name": "COMEN01C.cbl",
+      "path": "app/cbl/COMEN01C.cbl",
+      "program_id": "COMEN01C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Main Menu for the Regular users",
+      "lines": 308,
+      "copybooks": [
+        "COCOM01Y",
+        "COMEN01",
+        "COMEN02Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COMEN1A"
+      ],
+      "datasets": []
+    },
+    {
+      "name": "CORPT00C.cbl",
+      "path": "app/cbl/CORPT00C.cbl",
+      "program_id": "CORPT00C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Print Transaction reports by submitting batch",
+      "lines": 649,
+      "copybooks": [
+        "COCOM01Y",
+        "CORPT00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "CORPT0A"
+      ],
+      "datasets": []
+    },
+    {
+      "name": "COSGN00C.cbl",
+      "path": "app/cbl/COSGN00C.cbl",
+      "program_id": "COSGN00C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Signon Screen for the CardDemo Application",
+      "lines": 260,
+      "copybooks": [
+        "COCOM01Y",
+        "COSGN00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "COADM01C",
+        "COMEN01C"
+      ],
+      "bms_maps": [
+        "COSGN0A"
+      ],
+      "datasets": [
+        "WS-USRSEC-FILE"
+      ]
+    },
+    {
+      "name": "COTRN00C.cbl",
+      "path": "app/cbl/COTRN00C.cbl",
+      "program_id": "COTRN00C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "List Transactions from TRANSACT file",
+      "lines": 699,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COTRN0A"
+      ],
+      "datasets": [
+        "WS-TRANSACT-FILE"
+      ]
+    },
+    {
+      "name": "COTRN01C.cbl",
+      "path": "app/cbl/COTRN01C.cbl",
+      "program_id": "COTRN01C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "View a Transaction from TRANSACT file",
+      "lines": 330,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN01",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COTRN1A"
+      ],
+      "datasets": [
+        "WS-TRANSACT-FILE"
+      ]
+    },
+    {
+      "name": "COTRN02C.cbl",
+      "path": "app/cbl/COTRN02C.cbl",
+      "program_id": "COTRN02C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Add a new Transaction to TRANSACT file",
+      "lines": 783,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN02",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COTRN2A"
+      ],
+      "datasets": [
+        "WS-CCXREF-FILE",
+        "WS-CXACAIX-FILE",
+        "WS-TRANSACT-FILE"
+      ]
+    },
+    {
+      "name": "COUSR00C.cbl",
+      "path": "app/cbl/COUSR00C.cbl",
+      "program_id": "COUSR00C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "List all users from USRSEC file",
+      "lines": 695,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR00",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COUSR0A"
+      ],
+      "datasets": [
+        "WS-USRSEC-FILE"
+      ]
+    },
+    {
+      "name": "COUSR01C.cbl",
+      "path": "app/cbl/COUSR01C.cbl",
+      "program_id": "COUSR01C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Add a new Regular/Admin user to USRSEC file",
+      "lines": 299,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR01",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COUSR1A"
+      ],
+      "datasets": [
+        "WS-USRSEC-FILE"
+      ]
+    },
+    {
+      "name": "COUSR02C.cbl",
+      "path": "app/cbl/COUSR02C.cbl",
+      "program_id": "COUSR02C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Update a user in USRSEC file",
+      "lines": 414,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR02",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COUSR2A"
+      ],
+      "datasets": [
+        "WS-USRSEC-FILE"
+      ]
+    },
+    {
+      "name": "COUSR03C.cbl",
+      "path": "app/cbl/COUSR03C.cbl",
+      "program_id": "COUSR03C",
+      "category": "online_cics",
+      "header_type": "CICS COBOL Program",
+      "function": "Delete a user from USRSEC file",
+      "lines": 359,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR03",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "calls": [],
+      "cics_transfers": [
+        "CDEMO-TO-PROGRAM"
+      ],
+      "bms_maps": [
+        "COUSR3A"
+      ],
+      "datasets": [
+        "WS-USRSEC-FILE"
+      ]
+    },
+    {
+      "name": "CSUTLDTC.cbl",
+      "path": "app/cbl/CSUTLDTC.cbl",
+      "program_id": "CSUTLDTC",
+      "category": "utility",
+      "header_type": null,
+      "function": null,
+      "lines": 157,
+      "copybooks": [],
+      "calls": [
+        "CEEDAYS"
+      ],
+      "cics_transfers": [],
+      "bms_maps": [],
+      "datasets": []
+    }
+  ],
+  "copybooks": [
+    {
+      "name": "COADM02Y.cpy",
+      "path": "app/cpy/COADM02Y.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 62,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "COCOM01Y.cpy",
+      "path": "app/cpy/COCOM01Y.cpy",
+      "record_name": "CARDDEMO-COMMAREA",
+      "record_length": null,
+      "lines": 47,
+      "field_count": 16,
+      "fields": [
+        {
+          "level": "10",
+          "name": "CDEMO-FROM-TRANID",
+          "pic": "X(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-FROM-PROGRAM",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-TO-TRANID",
+          "pic": "X(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-TO-PROGRAM",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-USER-ID",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-USER-TYPE",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-PGM-CONTEXT",
+          "pic": "9(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-CUST-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-CUST-FNAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-CUST-MNAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-CUST-LNAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-ACCT-STATUS",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-CARD-NUM",
+          "pic": "9(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-LAST-MAP",
+          "pic": "X(7)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CDEMO-LAST-MAPSET",
+          "pic": "X(7)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CODATECN.cpy",
+      "path": "app/cpy/CODATECN.cpy",
+      "record_name": "CODATECN-REC",
+      "record_length": null,
+      "lines": 52,
+      "field_count": 25,
+      "fields": [
+        {
+          "level": "10",
+          "name": "CODATECN-TYPE",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CODATECN-INP-DATE",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1YYYY",
+          "pic": "XXXX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1MM",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1DD",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1FIL",
+          "pic": "X(12)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-YYYY",
+          "pic": "XXXX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1I-S1",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1MM",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1I-S2",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2YY",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2FIL",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CODATECN-OUTTYPE",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "CODATECN-0UT-DATE",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-YYYY",
+          "pic": "XXXX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-S1",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-MM",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-S2",
+          "pic": "X",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1O-DD",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-1OFIl",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2O-YYYY",
+          "pic": "XXXX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2O-MM",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2O-DD",
+          "pic": "XX",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CODATECN-2OFIl",
+          "pic": "X(12)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CODATECN-ERROR-MSG",
+          "pic": "X(38)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "COMEN02Y.cpy",
+      "path": "app/cpy/COMEN02Y.cpy",
+      "record_name": "CARDDEMO-MAIN-MENU-OPTIONS",
+      "record_length": null,
+      "lines": 101,
+      "field_count": 5,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CDEMO-MENU-OPT-COUNT",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CDEMO-MENU-OPT-NUM",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CDEMO-MENU-OPT-NAME",
+          "pic": "X(35)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CDEMO-MENU-OPT-PGMNAME",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "CDEMO-MENU-OPT-USRTYPE",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "COSTM01.CPY",
+      "path": "app/cpy/COSTM01.CPY",
+      "record_name": "TRNX-RECORD",
+      "record_length": null,
+      "lines": 38,
+      "field_count": 13,
+      "fields": [
+        {
+          "level": "10",
+          "name": "TRNX-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-ID",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-SOURCE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-DESC",
+          "pic": "X(100)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-AMT",
+          "pic": "S9(09)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-MERCHANT-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-MERCHANT-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-MERCHANT-CITY",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-MERCHANT-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-ORIG-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRNX-PROC-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "COTTL01Y.cpy",
+      "path": "app/cpy/COTTL01Y.cpy",
+      "record_name": "CCDA-SCREEN-TITLE",
+      "record_length": null,
+      "lines": 27,
+      "field_count": 3,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CCDA-TITLE01",
+          "pic": "X(40)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CCDA-TITLE02",
+          "pic": "X(40)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CCDA-THANK-YOU",
+          "pic": "X(40)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CSDAT01Y.cpy",
+      "path": "app/cpy/CSDAT01Y.cpy",
+      "record_name": "WS-DATE-TIME",
+      "record_length": null,
+      "lines": 58,
+      "field_count": 20,
+      "fields": [
+        {
+          "level": "15",
+          "name": "WS-CURDATE-YEAR",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURDATE-MONTH",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURDATE-DAY",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURTIME-HOURS",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURTIME-MINUTE",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURTIME-SECOND",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "WS-CURTIME-MILSEC",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURDATE-MM",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURDATE-DD",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURDATE-YY",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURTIME-HH",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURTIME-MM",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-CURTIME-SS",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-DT-YYYY",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-DT-MM",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-DT-DD",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-TM-HH",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-TM-MM",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-TM-SS",
+          "pic": "9(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "WS-TIMESTAMP-TM-MS6",
+          "pic": "9(06)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CSLKPCDY.cpy",
+      "path": "app/cpy/CSLKPCDY.cpy",
+      "record_name": "WS-US-PHONE-AREA-CODE-TO-EDIT",
+      "record_length": null,
+      "lines": 1318,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CSMSG01Y.cpy",
+      "path": "app/cpy/CSMSG01Y.cpy",
+      "record_name": "CCDA-COMMON-MESSAGES",
+      "record_length": null,
+      "lines": 24,
+      "field_count": 2,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CCDA-MSG-THANK-YOU",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CCDA-MSG-INVALID-KEY",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CSMSG02Y.cpy",
+      "path": "app/cpy/CSMSG02Y.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 35,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CSSETATY.cpy",
+      "path": "app/cpy/CSSETATY.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 30,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CSSTRPFY.cpy",
+      "path": "app/cpy/CSSTRPFY.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 85,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CSUSR01Y.cpy",
+      "path": "app/cpy/CSUSR01Y.cpy",
+      "record_name": "SEC-USER-DATA",
+      "record_length": null,
+      "lines": 26,
+      "field_count": 6,
+      "fields": [
+        {
+          "level": "05",
+          "name": "SEC-USR-ID",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "SEC-USR-FNAME",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "SEC-USR-LNAME",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "SEC-USR-PWD",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "SEC-USR-TYPE",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "SEC-USR-FILLER",
+          "pic": "X(23)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CSUTLDPY.cpy",
+      "path": "app/cpy/CSUTLDPY.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 375,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CSUTLDWY.cpy",
+      "path": "app/cpy/CSUTLDWY.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 89,
+      "field_count": 2,
+      "fields": [
+        {
+          "level": "10",
+          "name": "WS-EDIT-DATE-BINARY",
+          "pic": "S9(9)",
+          "usage": "BINARY"
+        },
+        {
+          "level": "10",
+          "name": "WS-DATE-FORMAT",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CUSTREC.cpy",
+      "path": "app/cpy/CUSTREC.cpy",
+      "record_name": "CUSTOMER-RECORD",
+      "record_length": 500,
+      "lines": 26,
+      "field_count": 18,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CUST-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-FIRST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-MIDDLE-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-LAST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-1",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-2",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-3",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-STATE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-COUNTRY-CD",
+          "pic": "X(03)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PHONE-NUM-1",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PHONE-NUM-2",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-SSN",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-GOVT-ISSUED-ID",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-DOB-YYYYMMDD",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-EFT-ACCOUNT-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PRI-CARD-HOLDER-IND",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-FICO-CREDIT-SCORE",
+          "pic": "9(03)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVACT01Y.cpy",
+      "path": "app/cpy/CVACT01Y.cpy",
+      "record_name": "ACCOUNT-RECORD",
+      "record_length": 300,
+      "lines": 20,
+      "field_count": 12,
+      "fields": [
+        {
+          "level": "05",
+          "name": "ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-ACTIVE-STATUS",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-CURR-BAL",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-CREDIT-LIMIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-CASH-CREDIT-LIMIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-OPEN-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-EXPIRAION-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-REISSUE-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-CURR-CYC-CREDIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-CURR-CYC-DEBIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-ADDR-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "ACCT-GROUP-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVACT02Y.cpy",
+      "path": "app/cpy/CVACT02Y.cpy",
+      "record_name": "CARD-RECORD",
+      "record_length": 150,
+      "lines": 14,
+      "field_count": 6,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CARD-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CARD-CVV-CD",
+          "pic": "9(03)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CARD-EMBOSSED-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CARD-EXPIRAION-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CARD-ACTIVE-STATUS",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVACT03Y.cpy",
+      "path": "app/cpy/CVACT03Y.cpy",
+      "record_name": "CARD-XREF-RECORD",
+      "record_length": 50,
+      "lines": 11,
+      "field_count": 3,
+      "fields": [
+        {
+          "level": "05",
+          "name": "XREF-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "XREF-CUST-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "XREF-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVCRD01Y.cpy",
+      "path": "app/cpy/CVCRD01Y.cpy",
+      "record_name": null,
+      "record_length": null,
+      "lines": 46,
+      "field_count": 0,
+      "fields": []
+    },
+    {
+      "name": "CVCUS01Y.cpy",
+      "path": "app/cpy/CVCUS01Y.cpy",
+      "record_name": "CUSTOMER-RECORD",
+      "record_length": 500,
+      "lines": 26,
+      "field_count": 18,
+      "fields": [
+        {
+          "level": "05",
+          "name": "CUST-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-FIRST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-MIDDLE-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-LAST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-1",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-2",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-LINE-3",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-STATE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-COUNTRY-CD",
+          "pic": "X(03)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-ADDR-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PHONE-NUM-1",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PHONE-NUM-2",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-SSN",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-GOVT-ISSUED-ID",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-DOB-YYYY-MM-DD",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-EFT-ACCOUNT-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-PRI-CARD-HOLDER-IND",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "CUST-FICO-CREDIT-SCORE",
+          "pic": "9(03)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVEXPORT.cpy",
+      "path": "app/cpy/CVEXPORT.cpy",
+      "record_name": "EXPORT-RECORD",
+      "record_length": null,
+      "lines": 103,
+      "field_count": 58,
+      "fields": [
+        {
+          "level": "05",
+          "name": "EXPORT-REC-TYPE",
+          "pic": "X(1)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "EXPORT-TIMESTAMP",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXPORT-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXPORT-DATE-TIME-SEP",
+          "pic": "X(1)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXPORT-TIME",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "EXPORT-SEQUENCE-NUM",
+          "pic": "9(9)",
+          "usage": "COMP"
+        },
+        {
+          "level": "05",
+          "name": "EXPORT-BRANCH-ID",
+          "pic": "X(4)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "EXPORT-REGION-CODE",
+          "pic": "X(5)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "EXPORT-RECORD-DATA",
+          "pic": "X(460)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-ID",
+          "pic": "9(09)",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-FIRST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-MIDDLE-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-LAST-NAME",
+          "pic": "X(25)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "EXP-CUST-ADDR-LINE",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-ADDR-STATE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-ADDR-COUNTRY-CD",
+          "pic": "X(03)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-ADDR-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "15",
+          "name": "EXP-CUST-PHONE-NUM",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-SSN",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-GOVT-ISSUED-ID",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-DOB-YYYY-MM-DD",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-EFT-ACCOUNT-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-PRI-CARD-HOLDER-IND",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CUST-FICO-CREDIT-SCORE",
+          "pic": "9(03)",
+          "usage": "COMP-3"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-ACTIVE-STATUS",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-CURR-BAL",
+          "pic": "S9(10)V99",
+          "usage": "COMP-3"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-CREDIT-LIMIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-CASH-CREDIT-LIMIT",
+          "pic": "S9(10)V99",
+          "usage": "COMP-3"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-OPEN-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-EXPIRAION-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-REISSUE-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-CURR-CYC-CREDIT",
+          "pic": "S9(10)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-CURR-CYC-DEBIT",
+          "pic": "S9(10)V99",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-ADDR-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-ACCT-GROUP-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-ID",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-SOURCE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-DESC",
+          "pic": "X(100)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-AMT",
+          "pic": "S9(09)V99",
+          "usage": "COMP-3"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-MERCHANT-ID",
+          "pic": "9(09)",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-MERCHANT-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-MERCHANT-CITY",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-MERCHANT-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-ORIG-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-TRAN-PROC-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-XREF-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-XREF-CUST-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-XREF-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-CVV-CD",
+          "pic": "9(03)",
+          "usage": "COMP"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-EMBOSSED-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-EXPIRAION-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "EXP-CARD-ACTIVE-STATUS",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA01Y.cpy",
+      "path": "app/cpy/CVTRA01Y.cpy",
+      "record_name": "TRAN-CAT-BAL-RECORD",
+      "record_length": 50,
+      "lines": 13,
+      "field_count": 4,
+      "fields": [
+        {
+          "level": "10",
+          "name": "TRANCAT-ACCT-ID",
+          "pic": "9(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRANCAT-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRANCAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-CAT-BAL",
+          "pic": "S9(09)V99",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA02Y.cpy",
+      "path": "app/cpy/CVTRA02Y.cpy",
+      "record_name": "DIS-GROUP-RECORD",
+      "record_length": 50,
+      "lines": 13,
+      "field_count": 4,
+      "fields": [
+        {
+          "level": "10",
+          "name": "DIS-ACCT-GROUP-ID",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "DIS-TRAN-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "DIS-TRAN-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DIS-INT-RATE",
+          "pic": "S9(04)V99",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA03Y.cpy",
+      "path": "app/cpy/CVTRA03Y.cpy",
+      "record_name": "TRAN-TYPE-RECORD",
+      "record_length": 60,
+      "lines": 10,
+      "field_count": 2,
+      "fields": [
+        {
+          "level": "05",
+          "name": "TRAN-TYPE",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-TYPE-DESC",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA04Y.cpy",
+      "path": "app/cpy/CVTRA04Y.cpy",
+      "record_name": "TRAN-CAT-RECORD",
+      "record_length": 60,
+      "lines": 12,
+      "field_count": 3,
+      "fields": [
+        {
+          "level": "10",
+          "name": "TRAN-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "10",
+          "name": "TRAN-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-CAT-TYPE-DESC",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA05Y.cpy",
+      "path": "app/cpy/CVTRA05Y.cpy",
+      "record_name": "TRAN-RECORD",
+      "record_length": 350,
+      "lines": 21,
+      "field_count": 13,
+      "fields": [
+        {
+          "level": "05",
+          "name": "TRAN-ID",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-SOURCE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-DESC",
+          "pic": "X(100)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-AMT",
+          "pic": "S9(09)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-MERCHANT-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-MERCHANT-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-MERCHANT-CITY",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-MERCHANT-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-ORIG-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-PROC-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA06Y.cpy",
+      "path": "app/cpy/CVTRA06Y.cpy",
+      "record_name": "DALYTRAN-RECORD",
+      "record_length": 350,
+      "lines": 21,
+      "field_count": 13,
+      "fields": [
+        {
+          "level": "05",
+          "name": "DALYTRAN-ID",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-SOURCE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-DESC",
+          "pic": "X(100)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-AMT",
+          "pic": "S9(09)V99",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-MERCHANT-ID",
+          "pic": "9(09)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-MERCHANT-NAME",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-MERCHANT-CITY",
+          "pic": "X(50)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-MERCHANT-ZIP",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-CARD-NUM",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-ORIG-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "DALYTRAN-PROC-TS",
+          "pic": "X(26)",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "CVTRA07Y.cpy",
+      "path": "app/cpy/CVTRA07Y.cpy",
+      "record_name": "REPORT-NAME-HEADER",
+      "record_length": null,
+      "lines": 73,
+      "field_count": 16,
+      "fields": [
+        {
+          "level": "05",
+          "name": "REPT-SHORT-NAME",
+          "pic": "X(38)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-LONG-NAME",
+          "pic": "X(41)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-DATE-HEADER",
+          "pic": "X(12)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-START-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-END-DATE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-TRANS-ID",
+          "pic": "X(16)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-ACCOUNT-ID",
+          "pic": "X(11)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-TYPE-CD",
+          "pic": "X(02)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-TYPE-DESC",
+          "pic": "X(15)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-CAT-CD",
+          "pic": "9(04)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-CAT-DESC",
+          "pic": "X(29)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-SOURCE",
+          "pic": "X(10)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "TRAN-REPORT-AMT",
+          "pic": "-ZZZ,ZZZ,ZZZ",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-PAGE-TOTAL",
+          "pic": "+ZZZ,ZZZ,ZZZ",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-ACCOUNT-TOTAL",
+          "pic": "+ZZZ,ZZZ,ZZZ",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "REPT-GRAND-TOTAL",
+          "pic": "+ZZZ,ZZZ,ZZZ",
+          "usage": "DISPLAY"
+        }
+      ]
+    },
+    {
+      "name": "UNUSED1Y.cpy",
+      "path": "app/cpy/UNUSED1Y.cpy",
+      "record_name": "UNUSED-DATA",
+      "record_length": null,
+      "lines": 10,
+      "field_count": 6,
+      "fields": [
+        {
+          "level": "05",
+          "name": "UNUSED-ID",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "UNUSED-FNAME",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "UNUSED-LNAME",
+          "pic": "X(20)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "UNUSED-PWD",
+          "pic": "X(08)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "UNUSED-TYPE",
+          "pic": "X(01)",
+          "usage": "DISPLAY"
+        },
+        {
+          "level": "05",
+          "name": "UNUSED-FILLER",
+          "pic": "X(23)",
+          "usage": "DISPLAY"
+        }
+      ]
+    }
+  ],
+  "bms_maps": [
+    {
+      "name": "COACTUP.bms",
+      "path": "app/bms/COACTUP.bms",
+      "mapset": "COACTUP",
+      "maps": [
+        "CACTUPA"
+      ],
+      "lines": 512
+    },
+    {
+      "name": "COACTVW.bms",
+      "path": "app/bms/COACTVW.bms",
+      "mapset": "COACTVW",
+      "maps": [
+        "CACTVWA"
+      ],
+      "lines": 378
+    },
+    {
+      "name": "COADM01.bms",
+      "path": "app/bms/COADM01.bms",
+      "mapset": "COADM01",
+      "maps": [
+        "COADM1A"
+      ],
+      "lines": 167
+    },
+    {
+      "name": "COBIL00.bms",
+      "path": "app/bms/COBIL00.bms",
+      "mapset": "COBIL00",
+      "maps": [
+        "COBIL0A"
+      ],
+      "lines": 141
+    },
+    {
+      "name": "COCRDLI.bms",
+      "path": "app/bms/COCRDLI.bms",
+      "mapset": "COCRDLI",
+      "maps": [
+        "CCRDLIA"
+      ],
+      "lines": 344
+    },
+    {
+      "name": "COCRDSL.bms",
+      "path": "app/bms/COCRDSL.bms",
+      "mapset": "COCRDSL",
+      "maps": [
+        "CCRDSLA"
+      ],
+      "lines": 157
+    },
+    {
+      "name": "COCRDUP.bms",
+      "path": "app/bms/COCRDUP.bms",
+      "mapset": "COCRDUP",
+      "maps": [
+        "CCRDUPA"
+      ],
+      "lines": 172
+    },
+    {
+      "name": "COMEN01.bms",
+      "path": "app/bms/COMEN01.bms",
+      "mapset": "COMEN01",
+      "maps": [
+        "COMEN1A"
+      ],
+      "lines": 167
+    },
+    {
+      "name": "CORPT00.bms",
+      "path": "app/bms/CORPT00.bms",
+      "mapset": "CORPT00",
+      "maps": [
+        "CORPT0A"
+      ],
+      "lines": 231
+    },
+    {
+      "name": "COSGN00.bms",
+      "path": "app/bms/COSGN00.bms",
+      "mapset": "COSGN00",
+      "maps": [
+        "COSGN0A"
+      ],
+      "lines": 210
+    },
+    {
+      "name": "COTRN00.bms",
+      "path": "app/bms/COTRN00.bms",
+      "mapset": "COTRN00",
+      "maps": [
+        "COTRN0A"
+      ],
+      "lines": 464
+    },
+    {
+      "name": "COTRN01.bms",
+      "path": "app/bms/COTRN01.bms",
+      "mapset": "COTRN01",
+      "maps": [
+        "COTRN1A"
+      ],
+      "lines": 273
+    },
+    {
+      "name": "COTRN02.bms",
+      "path": "app/bms/COTRN02.bms",
+      "mapset": "COTRN02",
+      "maps": [
+        "COTRN2A"
+      ],
+      "lines": 307
+    },
+    {
+      "name": "COUSR00.bms",
+      "path": "app/bms/COUSR00.bms",
+      "mapset": "COUSR00",
+      "maps": [
+        "COUSR0A"
+      ],
+      "lines": 463
+    },
+    {
+      "name": "COUSR01.bms",
+      "path": "app/bms/COUSR01.bms",
+      "mapset": "COUSR01",
+      "maps": [
+        "COUSR1A"
+      ],
+      "lines": 164
+    },
+    {
+      "name": "COUSR02.bms",
+      "path": "app/bms/COUSR02.bms",
+      "mapset": "COUSR02",
+      "maps": [
+        "COUSR2A"
+      ],
+      "lines": 169
+    },
+    {
+      "name": "COUSR03.bms",
+      "path": "app/bms/COUSR03.bms",
+      "mapset": "COUSR03",
+      "maps": [
+        "COUSR3A"
+      ],
+      "lines": 153
+    }
+  ],
+  "jcl_jobs": [
+    {
+      "name": "ACCTFILE.jcl",
+      "path": "app/jcl/ACCTFILE.jcl",
+      "job_name": "ACCTFILE",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.PS",
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+      ],
+      "lines": 65
+    },
+    {
+      "name": "CARDFILE.jcl",
+      "path": "app/jcl/CARDFILE.jcl",
+      "job_name": "CARDFILE",
+      "programs": [
+        "IDCAMS",
+        "SDSF"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDDATA.PS",
+        "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+      ],
+      "lines": 128
+    },
+    {
+      "name": "CBADMCDJ.jcl",
+      "path": "app/jcl/CBADMCDJ.jcl",
+      "job_name": "CBADMCDJ",
+      "programs": [
+        "DFHCSDUP"
+      ],
+      "datasets": [
+        "OEM.CICSTS.DFHCSD",
+        "OEM.CICSTS.V05R06M0.CICS.SDFHLOAD"
+      ],
+      "lines": 167
+    },
+    {
+      "name": "CBEXPORT.jcl",
+      "path": "app/jcl/CBEXPORT.jcl",
+      "job_name": "CBEXPORT",
+      "programs": [
+        "CBEXPORT",
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.EXPORT.DATA",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      ],
+      "lines": 72
+    },
+    {
+      "name": "CBIMPORT.jcl",
+      "path": "app/jcl/CBIMPORT.jcl",
+      "job_name": "CBIMPORT",
+      "programs": [
+        "CBIMPORT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+        "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+        "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+        "AWS.M2.CARDDEMO.EXPORT.DATA",
+        "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.TRANSACT.IMPORT"
+      ],
+      "lines": 68
+    },
+    {
+      "name": "CLOSEFIL.jcl",
+      "path": "app/jcl/CLOSEFIL.jcl",
+      "job_name": "CLOSEFIL",
+      "programs": [
+        "SDSF"
+      ],
+      "datasets": [],
+      "lines": 34
+    },
+    {
+      "name": "COMBTRAN.jcl",
+      "path": "app/jcl/COMBTRAN.jcl",
+      "job_name": "COMBTRAN",
+      "programs": [
+        "IDCAMS",
+        "SORT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.SYSTRAN(0)",
+        "AWS.M2.CARDDEMO.TRANSACT.BKUP(0)",
+        "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      ],
+      "lines": 52
+    },
+    {
+      "name": "CREASTMT.JCL",
+      "path": "app/jcl/CREASTMT.JCL",
+      "job_name": "CREASTMT",
+      "programs": [
+        "CBSTM03A",
+        "IDCAMS",
+        "IEFBR14",
+        "SORT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.STATEMNT.HTML",
+        "AWS.M2.CARDDEMO.STATEMNT.PS",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.TRXFL.SEQ",
+        "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS"
+      ],
+      "lines": 97
+    },
+    {
+      "name": "CUSTFILE.jcl",
+      "path": "app/jcl/CUSTFILE.jcl",
+      "job_name": "CUSTFILE",
+      "programs": [
+        "IDCAMS",
+        "SDSF"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CUSTDATA.PS",
+        "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS"
+      ],
+      "lines": 84
+    },
+    {
+      "name": "DALYREJS.jcl",
+      "path": "app/jcl/DALYREJS.jcl",
+      "job_name": "DALYREJS",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [],
+      "lines": 32
+    },
+    {
+      "name": "DEFCUST.jcl",
+      "path": "app/jcl/DEFCUST.jcl",
+      "job_name": "DEFCUST",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [],
+      "lines": 47
+    },
+    {
+      "name": "DEFGDGB.jcl",
+      "path": "app/jcl/DEFGDGB.jcl",
+      "job_name": "DEFGDGB",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [],
+      "lines": 63
+    },
+    {
+      "name": "DEFGDGD.jcl",
+      "path": "app/jcl/DEFGDGD.jcl",
+      "job_name": "DEFGDGD",
+      "programs": [
+        "IDCAMS",
+        "IEBGENER"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.DISCGRP.BKUP(+1)",
+        "AWS.M2.CARDDEMO.DISCGRP.PS",
+        "AWS.M2.CARDDEMO.TRANCATG.PS",
+        "AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)",
+        "AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)",
+        "AWS.M2.CARDDEMO.TRANTYPE.PS"
+      ],
+      "lines": 94
+    },
+    {
+      "name": "DISCGRP.jcl",
+      "path": "app/jcl/DISCGRP.jcl",
+      "job_name": "DISCGRP",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.DISCGRP.PS",
+        "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS"
+      ],
+      "lines": 65
+    },
+    {
+      "name": "DUSRSECJ.jcl",
+      "path": "app/jcl/DUSRSECJ.jcl",
+      "job_name": "DUSRSECJ",
+      "programs": [
+        "IDCAMS",
+        "IEBGENER",
+        "IEFBR14"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.USRSEC.PS",
+        "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+      ],
+      "lines": 92
+    },
+    {
+      "name": "ESDSRRDS.jcl",
+      "path": "app/jcl/ESDSRRDS.jcl",
+      "job_name": "ESDSRRDS",
+      "programs": [
+        "IDCAMS",
+        "IEBGENER",
+        "IEFBR14"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+        "AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+        "AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS"
+      ],
+      "lines": 124
+    },
+    {
+      "name": "FTPJCL.JCL",
+      "path": "app/jcl/FTPJCL.JCL",
+      "job_name": "FTPJCLS",
+      "programs": [
+        "FTP"
+      ],
+      "datasets": [],
+      "lines": 42
+    },
+    {
+      "name": "INTCALC.jcl",
+      "path": "app/jcl/INTCALC.jcl",
+      "job_name": "INTCALC",
+      "programs": [
+        "CBACT04C"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+        "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+      ],
+      "lines": 44
+    },
+    {
+      "name": "INTRDRJ1.JCL",
+      "path": "app/jcl/INTRDRJ1.JCL",
+      "job_name": "INTRDRJ1",
+      "programs": [
+        "IDCAMS",
+        "IEBGENER"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+        "AWS.M2.CARDEMO.FTP.TEST",
+        "AWS.M2.CARDEMO.FTP.TEST.BKUP"
+      ],
+      "lines": 19
+    },
+    {
+      "name": "INTRDRJ2.JCL",
+      "path": "app/jcl/INTRDRJ2.JCL",
+      "job_name": "INTRDRJ2",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+        "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR"
+      ],
+      "lines": 14
+    },
+    {
+      "name": "OPENFIL.jcl",
+      "path": "app/jcl/OPENFIL.jcl",
+      "job_name": "OPENFIL",
+      "programs": [
+        "SDSF"
+      ],
+      "datasets": [],
+      "lines": 34
+    },
+    {
+      "name": "POSTTRAN.jcl",
+      "path": "app/jcl/POSTTRAN.jcl",
+      "job_name": "POSTTRAN",
+      "programs": [
+        "CBTRN02C"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.DALYREJS(+1)",
+        "AWS.M2.CARDDEMO.DALYTRAN.PS",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      ],
+      "lines": 45
+    },
+    {
+      "name": "PRTCATBL.jcl",
+      "path": "app/jcl/PRTCATBL.jcl",
+      "job_name": "PRTCATBL",
+      "programs": [
+        "IEFBR14",
+        "SORT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)",
+        "AWS.M2.CARDDEMO.TCATBALF.REPT",
+        "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+      ],
+      "lines": 66
+    },
+    {
+      "name": "READACCT.jcl",
+      "path": "app/jcl/READACCT.jcl",
+      "job_name": "READACCT",
+      "programs": [
+        "CBACT01C",
+        "IEFBR14"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+        "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+        "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+        "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ],
+      "lines": 50
+    },
+    {
+      "name": "READCARD.jcl",
+      "path": "app/jcl/READCARD.jcl",
+      "job_name": "READCARD",
+      "programs": [
+        "CBACT02C"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ],
+      "lines": 31
+    },
+    {
+      "name": "READCUST.jcl",
+      "path": "app/jcl/READCUST.jcl",
+      "job_name": "READCUST",
+      "programs": [
+        "CBCUS01C"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ],
+      "lines": 30
+    },
+    {
+      "name": "READXREF.jcl",
+      "path": "app/jcl/READXREF.jcl",
+      "job_name": "READXREF",
+      "programs": [
+        "CBACT03C"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ],
+      "lines": 31
+    },
+    {
+      "name": "REPTFILE.jcl",
+      "path": "app/jcl/REPTFILE.jcl",
+      "job_name": "REPTFILE",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [],
+      "lines": 32
+    },
+    {
+      "name": "TCATBALF.jcl",
+      "path": "app/jcl/TCATBALF.jcl",
+      "job_name": "TCATBALF",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.TCATBALF.PS",
+        "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+      ],
+      "lines": 65
+    },
+    {
+      "name": "TRANBKP.jcl",
+      "path": "app/jcl/TRANBKP.jcl",
+      "job_name": "TRANBKP",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      ],
+      "lines": 71
+    },
+    {
+      "name": "TRANCATG.jcl",
+      "path": "app/jcl/TRANCATG.jcl",
+      "job_name": "TRANCATG",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.TRANCATG.PS",
+        "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS"
+      ],
+      "lines": 65
+    },
+    {
+      "name": "TRANFILE.jcl",
+      "path": "app/jcl/TRANFILE.jcl",
+      "job_name": "TRANFILE",
+      "programs": [
+        "IDCAMS",
+        "SDSF"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      ],
+      "lines": 125
+    },
+    {
+      "name": "TRANIDX.jcl",
+      "path": "app/jcl/TRANIDX.jcl",
+      "job_name": "TRANIDX",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [],
+      "lines": 58
+    },
+    {
+      "name": "TRANREPT.jcl",
+      "path": "app/jcl/TRANREPT.jcl",
+      "job_name": "TRANREPT",
+      "programs": [
+        "CBTRN03C",
+        "SORT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.DATEPARM",
+        "AWS.M2.CARDDEMO.LOADLIB",
+        "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.TRANREPT(+1)",
+        "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+        "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+        "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+        "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+      ],
+      "lines": 84
+    },
+    {
+      "name": "TRANTYPE.jcl",
+      "path": "app/jcl/TRANTYPE.jcl",
+      "job_name": "TRANTYPE",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.TRANTYPE.PS",
+        "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+      ],
+      "lines": 65
+    },
+    {
+      "name": "TXT2PDF1.JCL",
+      "path": "app/jcl/TXT2PDF1.JCL",
+      "job_name": "TXT2PDF1",
+      "programs": [
+        "IKJEFT1B"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.STATEMNT.PS",
+        "AWS.M2.LBD.TXT2PDF.EXEC",
+        "AWS.M2.LBD.TXT2PDF.LOAD"
+      ],
+      "lines": 41
+    },
+    {
+      "name": "WAITSTEP.jcl",
+      "path": "app/jcl/WAITSTEP.jcl",
+      "job_name": "WAITSTEP",
+      "programs": [
+        "COBSWAIT"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.LOADLIB"
+      ],
+      "lines": 27
+    },
+    {
+      "name": "XREFFILE.jcl",
+      "path": "app/jcl/XREFFILE.jcl",
+      "job_name": "XREFFILE",
+      "programs": [
+        "IDCAMS"
+      ],
+      "datasets": [
+        "AWS.M2.CARDDEMO.CARDXREF.PS",
+        "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS"
+      ],
+      "lines": 106
+    }
+  ],
+  "asm_routines": [
+    {
+      "name": "COBDATFT.asm",
+      "path": "app/asm/COBDATFT.asm",
+      "entry_point": "COBDATFT",
+      "copies": [
+        "COCDATFT"
+      ],
+      "lines": 84
+    },
+    {
+      "name": "MVSWAIT.asm",
+      "path": "app/asm/MVSWAIT.asm",
+      "entry_point": "MVSWAIT",
+      "copies": [],
+      "lines": 30
+    }
+  ],
+  "data_files": {
+    "ascii": [
+      {
+        "name": "acctdata.txt",
+        "path": "app/data/ASCII/acctdata.txt",
+        "encoding": "ASCII",
+        "size_bytes": 15050,
+        "record_count": 50,
+        "record_lengths": [
+          300
+        ]
+      },
+      {
+        "name": "carddata.txt",
+        "path": "app/data/ASCII/carddata.txt",
+        "encoding": "ASCII",
+        "size_bytes": 7550,
+        "record_count": 50,
+        "record_lengths": [
+          150
+        ]
+      },
+      {
+        "name": "cardxref.txt",
+        "path": "app/data/ASCII/cardxref.txt",
+        "encoding": "ASCII",
+        "size_bytes": 1850,
+        "record_count": 50,
+        "record_lengths": [
+          36
+        ]
+      },
+      {
+        "name": "custdata.txt",
+        "path": "app/data/ASCII/custdata.txt",
+        "encoding": "ASCII",
+        "size_bytes": 25050,
+        "record_count": 50,
+        "record_lengths": [
+          500
+        ]
+      },
+      {
+        "name": "dailytran.txt",
+        "path": "app/data/ASCII/dailytran.txt",
+        "encoding": "ASCII",
+        "size_bytes": 105300,
+        "record_count": 300,
+        "record_lengths": [
+          350
+        ]
+      },
+      {
+        "name": "discgrp.txt",
+        "path": "app/data/ASCII/discgrp.txt",
+        "encoding": "ASCII",
+        "size_bytes": 2601,
+        "record_count": 51,
+        "record_lengths": [
+          50
+        ]
+      },
+      {
+        "name": "tcatbal.txt",
+        "path": "app/data/ASCII/tcatbal.txt",
+        "encoding": "ASCII",
+        "size_bytes": 2599,
+        "record_count": 50,
+        "record_lengths": [
+          50
+        ]
+      },
+      {
+        "name": "trancatg.txt",
+        "path": "app/data/ASCII/trancatg.txt",
+        "encoding": "ASCII",
+        "size_bytes": 1116,
+        "record_count": 18,
+        "record_lengths": [
+          60
+        ]
+      },
+      {
+        "name": "trantype.txt",
+        "path": "app/data/ASCII/trantype.txt",
+        "encoding": "ASCII",
+        "size_bytes": 433,
+        "record_count": 7,
+        "record_lengths": [
+          60
+        ]
+      }
+    ],
+    "ebcdic": [
+      {
+        "name": "AWS.M2.CARDDEMO.ACCDATA.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 15000,
+        "record_length": 300,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.ACCTDATA.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 15000,
+        "record_length": 300,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.CARDDATA.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 7500,
+        "record_length": 150,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.CARDXREF.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 2500,
+        "record_length": 50,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.CUSTDATA.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 25000,
+        "record_length": 500,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 105000,
+        "record_length": 350,
+        "record_count": 300
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 350,
+        "record_length": 350,
+        "record_count": 1
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.DISCGRP.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 2550,
+        "record_length": 50,
+        "record_count": 51
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 250000,
+        "record_length": 500,
+        "record_count": 500
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.TCATBALF.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 2500,
+        "record_length": 50,
+        "record_count": 50
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.TRANCATG.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 1080,
+        "record_length": 60,
+        "record_count": 18
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 420,
+        "record_length": 60,
+        "record_count": 7
+      },
+      {
+        "name": "AWS.M2.CARDDEMO.USRSEC.PS",
+        "path": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+        "encoding": "EBCDIC-CP037",
+        "size_bytes": 800,
+        "record_length": 80,
+        "record_count": 10
+      }
+    ]
+  }
+}
